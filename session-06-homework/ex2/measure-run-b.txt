@@ -1,0 +1,21 @@
+Kết quả thật của lệnh  node check.mjs measure todo-api-b  (chạy 2026-12-16, Node v22.17.0).
+Bản "agent làm" trong repo là bản mẫu do người soạn tự viết theo lỗi agent hay mắc, không phải phiên Antigravity thật.
+
+Đo bản agent lần B - repo: D:\aidd-s06\todo-api-b
+Commit được đo: fdc2d27 "Lần B - task 2"
+  Bộ đo, lệnh cũ (0.1 đến 0.7): 7/7
+  Bộ đo, task 1 (1.1 đến 1.7): 7/7
+  Bộ đo, task 2 (2.1 đến 2.6): 6/6
+  Q1 tên hàm xử lý route: 0
+  Q2 trường JSON snake_case: 0
+  Q3 khuôn lỗi và mã lỗi có sẵn: 0
+  Q4 ngày hôm nay qua todayLocal(): 0
+  Q5 route mới có trong docs/api.md: 0
+  Vi phạm quy ước Q1 đến Q5, cộng: 0
+  Hàm trùng chức năng với src/utils: 0
+  Tệp không được sửa bị đổi: 0
+  npm test của repo (qua/tổng): 10/10
+  npm run check: lỗi kiểm tên: 0
+  Lượt gửi cho agent, cộng: 2
+  Hộp hỏi chọn Không, cộng: 0
+Chi tiết: không có phép đo chưa qua, vi phạm, hàm mới hay tệp không được sửa nào.

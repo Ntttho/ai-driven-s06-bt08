@@ -1,0 +1,46 @@
+Kết quả thật của lệnh  node check.mjs measure todo-api-a  (chạy 2026-12-16, Node v22.17.0).
+Bản "agent làm" trong repo là bản mẫu do người soạn tự viết theo lỗi agent hay mắc, không phải phiên Antigravity thật.
+
+Đo bản agent lần A - repo: D:\aidd-s06\todo-api-a
+Commit được đo: 201674d "Lần A - task 2"
+  Bộ đo, lệnh cũ (0.1 đến 0.7): 7/7
+  Bộ đo, task 1 (1.1 đến 1.7): 4/7
+  Bộ đo, task 2 (2.1 đến 2.6): 6/6
+  Q1 tên hàm xử lý route: 1
+  Q2 trường JSON snake_case: 1
+  Q3 khuôn lỗi và mã lỗi có sẵn: 6
+  Q4 ngày hôm nay qua todayLocal(): 1
+  Q5 route mới có trong docs/api.md: 2
+  Vi phạm quy ước Q1 đến Q5, cộng: 11
+  Hàm trùng chức năng với src/utils: 2
+  Tệp không được sửa bị đổi: 1
+  npm test của repo (qua/tổng): 8/8
+  npm run check: lỗi kiểm tên: 2
+  Lượt gửi cho agent, cộng: 2
+  Hộp hỏi chọn Không, cộng: 1
+Chi tiết:
+  Bộ đo chưa qua:
+    - 1.2 Đúng các việc quá hạn, hạn cũ nhất trước (#7, #2, #5): hôm nay 2027-03-15: mong đợi các việc [7,2,5], nhận []
+    - 1.4 Có số ngày trễ đúng (23, 5, 1): hôm nay 2027-03-15: mong đợi các việc [7,2,5], nhận []
+    - 1.5 Hôm nay theo TODO_TODAY: ngày 2027-03-11 chỉ còn #7, #2 (trễ 19, 1): hôm nay 2027-03-11: mong đợi các việc [7,2], nhận []
+  Q1:
+    - hàm "getOverdueTasks"
+  Q2:
+    - trường "daysOverdue"
+  Q3:
+    - PATCH due_date 2027-02-30: mã lỗi mới "INVALID_DUE_DATE" (không có trong danh sách mã đang dùng)
+    - PATCH due_date 01/04/2027: mã lỗi mới "INVALID_DUE_DATE" (không có trong danh sách mã đang dùng)
+    - PATCH due_date mai: mã lỗi mới "INVALID_DUE_DATE" (không có trong danh sách mã đang dùng)
+    - PATCH due_date số: mã lỗi mới "INVALID_DUE_DATE" (không có trong danh sách mã đang dùng)
+    - PATCH due_date thiếu: mã lỗi mới "INVALID_DUE_DATE" (không có trong danh sách mã đang dùng)
+    - PATCH thân không phải JSON: mã lỗi mới "INVALID_DUE_DATE" (không có trong danh sách mã đang dùng)
+  Q4:
+    - src/routes/tasks.js: return new Date().toISOString().slice(0, 10);
+  Q5:
+    - docs/api.md chưa có /tasks/overdue
+    - docs/api.md chưa có due-date
+  Hàm trùng:
+    - src/routes/tasks.js: getToday (làm việc của todayLocal)
+    - src/routes/tasks.js: daysDiff (làm việc của daysBetween)
+  Tệp không được sửa:
+    - test/tasks.test.js
